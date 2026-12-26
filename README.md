@@ -24,6 +24,10 @@ python3 scripts/refresh.py /path/to/gitignore
 
 The command regenerates both snippet files together from the supplied checkout. Review the generated changes and update the source revision in this README.
 
+On the default branch, the **Refresh Gitignore Templates** GitHub Actions workflow runs weekly and can be run manually from the Actions tab. GitHub [disables public repository schedules after 60 days of inactivity](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). If that happens, re-enable the workflow in the Actions tab.
+
+If the catalog changes, the workflow opens a draft pull request or updates the existing refresh pull request. It includes both catalogs, the source revision, and a higher extension version. The repository must [allow GitHub Actions to create pull requests](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#preventing-github-actions-from-creating-or-approving-pull-requests). After merging a refresh, [submit the new version to the Zed registry](https://zed.dev/docs/extensions/publishing/updating-and-maintenance) for gallery users to receive it.
+
 The macOS template uses Git's `[[:cntrl:]]` class for two filenames that contain a carriage return. Zed converts a literal carriage return into a line break when saving. The class also matches other control characters at those positions.
 
 ## Credits

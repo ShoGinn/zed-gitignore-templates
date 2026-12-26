@@ -26,7 +26,17 @@ The command regenerates both snippet files together from the supplied checkout. 
 
 On the default branch, the **Refresh Gitignore Templates** GitHub Actions workflow runs weekly and can be run manually from the Actions tab. GitHub [disables public repository schedules after 60 days of inactivity](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). If that happens, re-enable the workflow in the Actions tab.
 
-If the catalog changes, the workflow opens a draft pull request or updates the existing refresh pull request. It includes both catalogs, the source revision, and a higher extension version. The repository must [allow GitHub Actions to create pull requests](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#preventing-github-actions-from-creating-or-approving-pull-requests). After merging a refresh, [submit the new version to the Zed registry](https://zed.dev/docs/extensions/publishing/updating-and-maintenance) for gallery users to receive it.
+If the catalog changes, the workflow opens a draft pull request or updates the existing refresh pull request. It includes both catalogs, the source revision, and a higher extension version. The repository must [allow GitHub Actions to create pull requests](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#preventing-github-actions-from-creating-or-approving-pull-requests).
+
+## Publish a refresh
+
+After an extension version merges, **Update Zed Registry** prepares a registry update. To enable it:
+
+1. Fork [zed-industries/extensions](https://github.com/zed-industries/extensions) and set the extension repository's Actions variable `ZED_REGISTRY_FORK` to the fork's `OWNER/extensions`.
+2. Create a [GitHub Actions environment](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments) named `zed-registry`, restrict deployments to the default branch, and configure a required reviewer. Add an environment secret named `ZED_REGISTRY_TOKEN` with a short-lived classic PAT scoped to `public_repo`. Use a dedicated publishing account with write access to the fork and read access to the registry.
+3. Manually test the workflow's extension commit in Zed, then approve the environment job. It opens a draft registry PR or updates the existing one for that extension. Review the draft and mark it ready when the tested commit is correct. Use **Run workflow** on the default branch to retry a pending publication or submit the current version after setup.
+
+Once Zed's maintainers merge the registry PR, Zed packages the new version for gallery users. You can also [submit the registry update manually](https://zed.dev/docs/extensions/publishing/updating-and-maintenance).
 
 The macOS template uses Git's `[[:cntrl:]]` class for two filenames that contain a carriage return. Zed converts a literal carriage return into a line break when saving. The class also matches other control characters at those positions.
 

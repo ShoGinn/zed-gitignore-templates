@@ -35,8 +35,10 @@ def main():
             "body": (escaped + "$0").split("\n"),
         }
 
-    output = Path(__file__).resolve().parents[1] / "snippets" / "git ignore.json"
-    output.write_bytes((json.dumps(snippets, indent=2) + "\n").encode("utf-8"))
+    output_dir = Path(__file__).resolve().parents[1] / "snippets"
+    catalog = (json.dumps(snippets, indent=2) + "\n").encode("utf-8")
+    for filename in ("gitignore.json", "git ignore.json"):
+        (output_dir / filename).write_bytes(catalog)
 
 
 if __name__ == "__main__":
